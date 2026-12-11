@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="LEVEL UP — your personal growth workspace.">
+  <title>LEVEL UP 2.0</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="LEVEL UP home"><span class="brand-mark">L</span><span>LEVEL <b>UP</b><small>YOUR NEXT CHAPTER</small></span></a>
+      <nav class="nav">
+        <button class="nav-item active" data-page="overview"><span>◫</span> Overview</button>
+        <button class="nav-item" data-page="study"><span>▤</span> Study planner</button>
+        <button class="nav-item" data-page="skills"><span>⌘</span> Skills lab</button>
+        <button class="nav-item" data-page="habits"><span>◷</span> Habits</button>
+        <button class="nav-item" data-page="goals"><span>◎</span> Goals</button>
+        <button class="nav-item" data-page="assistant"><span>✦</span> Learning assistant</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-card"><span class="live-dot"></span><div><b>Your progress is local</b><small>Saved on this device</small></div></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings & backup</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><div class="eyebrow" id="todayLabel">YOUR PERSONAL WORKSPACE</div><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span class="date-chip" id="dateChip"></span><div class="avatar" id="avatar">Y</div></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="welcome panel">
+          <div><span class="eyebrow">SMALL STEPS. REAL PROGRESS.</span><h2>Build the person<br>you want to become.</h2><p>Focus on learning, consistency and meaningful progress — one day at a time.</p><button class="primary-btn" data-go="study">Plan my study day <span>→</span></button></div>
+          <div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="level-symbol">L<span>+</span></div><div class="spark spark-one">✦</div><div class="spark spark-two">✧</div></div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon purple">◫</span><small>Tasks completed</small><strong id="statTasks">0</strong><span class="stat-foot">Across your study plan</span></article>
+          <article class="stat-card"><span class="stat-icon teal">◷</span><small>Habits checked today</small><strong id="statHabits">0</strong><span class="stat-foot">Build consistency</span></article>
+          <article class="stat-card"><span class="stat-icon orange">⌘</span><small>Skills in progress</small><strong id="statSkills">0</strong><span class="stat-foot">Keep learning</span></article>
+          <article class="stat-card"><span class="stat-icon blue">◎</span><small>Active goals</small><strong id="statGoals">0</strong><span class="stat-foot">Your bigger direction</span></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="section-head"><div><span class="eyebrow">TODAY</span><h3>Priority tasks</h3></div><button class="text-btn" data-go="study">View all →</button></div><div id="overviewTasks" class="task-list"></div></section>
+          <section class="panel progress-panel"><div class="section-head"><div><span class="eyebrow">YOUR MOMENTUM</span><h3>Daily consistency</h3></div><span class="pill">Today</span></div><div class="progress-ring" id="progressRing"><div><strong id="progressNumber">0%</strong><small>daily progress</small></div></div><p class="muted center" id="progressMessage">Start with one small action.</p><div class="legend"><span><i class="dot purple-dot"></i>Tasks</span><span><i class="dot teal-dot"></i>Habits</span></div></section>
+        </div>
+        <section class="panel quote-panel"><span class="quote-mark">“</span><div><h3>Consistency beats intensity.</h3><p>You do not need a perfect day. You need a useful next step.</p></div><span class="quote-tag">LEVEL UP MINDSET</span></section>
+      </section>
+
+      <section class="page" id="page-study">
+        <div class="page-intro"><div><span class="eyebrow">LEARN WITH INTENTION</span><h2>Your study planner</h2><p>Break schoolwork into small tasks you can finish.</p></div><button class="primary-btn" id="addTaskBtn">＋ Add task</button></div>
+        <div class="filter-row"><select id="subjectFilter"><option value="all">All subjects</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>English</option><option>IT</option><option>Other</option></select><select id="taskFilter"><option value="all">All tasks</option><option value="open">Not completed</option><option value="done">Completed</option></select></div>
+        <div class="panel"><div class="section-head"><div><span class="eyebrow">YOUR WORKLOAD</span><h3>Study tasks</h3></div><span class="pill" id="taskCount">0 tasks</span></div><div id="studyTasks" class="task-list"></div></div>
+      </section>
+
+      <section class="page" id="page-skills">
+        <div class="page-intro"><div><span class="eyebrow">INVEST IN YOUR FUTURE</span><h2>Skills lab</h2><p>Track what you are learning and keep a record of progress.</p></div><button class="primary-btn" id="addSkillBtn">＋ Add skill</button></div>
+        <div class="skill-grid" id="skillGrid"></div>
+      </section>
+
+      <section class="page" id="page-habits">
+        <div class="page-intro"><div><span class="eyebrow">SHOW UP FOR YOURSELF</span><h2>Daily habits</h2><p>Choose realistic habits and check them off as you complete them.</p></div><button class="primary-btn" id="addHabitBtn">＋ Add habit</button></div>
+        <div class="panel"><div class="section-head"><div><span class="eyebrow">DAILY CHECKLIST</span><h3 id="habitDateTitle">Today's habits</h3></div><span class="pill" id="habitCount">0 completed</span></div><div id="habitList" class="habit-list"></div></div>
+      </section>
+
+      <section class="page" id="page-goals">
+        <div class="page-intro"><div><span class="eyebrow">THINK LONG TERM</span><h2>Your goals</h2><p>Turn big ambitions into clear, manageable targets.</p></div><button class="primary-btn" id="addGoalBtn">＋ Add goal</button></div>
+        <div class="goal-grid" id="goalGrid"></div>
+      </section>
+
+      <section class="page" id="page-assistant">
+        <div class="page-intro"><div><span class="eyebrow">THINK. LEARN. IMPROVE.</span><h2>Learning assistant</h2><p>A starter guide for planning and learning. Live AI connection can be added later.</p></div><span class="pill">Starter mode</span></div>
+        <div class="assistant-layout">
+          <div class="panel assistant-chat"><div class="assistant-head"><div class="assistant-icon">✦</div><div><b>LEVEL UP Guide</b><small><span class="live-dot"></span> Offline starter assistant</small></div></div><div class="chat-messages" id="chatMessages"><div class="bubble bot">Welcome! I can help you make a study plan, understand a learning topic at a high level, or choose your next productive step. What would you like help with?</div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask for a study plan or learning tip..." autocomplete="off"><button class="primary-btn" type="submit">Send ↑</button></form></div>
+          <div class="panel prompt-panel"><span class="eyebrow">QUICK START</span><h3>Try asking</h3><button class="prompt" data-prompt="Make me a simple 2-hour Grade 11 study plan.">Make a 2-hour study plan <span>→</span></button><button class="prompt" data-prompt="How can I learn programming as a beginner?">Start learning programming <span>→</span></button><button class="prompt" data-prompt="Give me a realistic weekly routine.">Create a weekly routine <span>→</span></button><button class="prompt" data-prompt="How do I stay consistent when I feel unmotivated?">Build consistency <span>→</span></button><p class="fine-print">This first version uses built-in guidance, not a live AI model. Do not enter passwords or private information.</p></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div><span class="eyebrow">YOUR DATA, YOUR CONTROL</span><h2>Settings & backup</h2><p>Personalize your workspace and protect your progress.</p></div></div>
+        <div class="settings-grid">
+          <div class="panel"><span class="eyebrow">PROFILE</span><h3>Workspace name</h3><label class="field-label" for="userName">What should we call you?</label><input class="field" id="userName" maxlength="32" placeholder="Your name"><button class="primary-btn" id="saveProfile">Save profile</button><p class="fine-print">This profile is stored only in this browser on this device.</p></div>
+          <div class="panel"><span class="eyebrow">BACKUP</span><h3>Export your progress</h3><p class="muted">Download a backup file so you can move your data to another device.</p><button class="primary-btn" id="exportBtn">↓ Export backup</button><hr><h3>Restore a backup</h3><label class="file-btn">Choose backup file<input type="file" id="importFile" accept="application/json"></label><p class="fine-print">Importing a backup replaces the current data in this browser.</p></div>
+          <div class="panel"><span class="eyebrow">INSTALL</span><h3>Use LEVEL UP as an app</h3><p class="muted">On Android Chrome, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p><p class="fine-print">The site must be published over HTTPS for full PWA installation and offline support.</p></div>
+          <div class="panel"><span class="eyebrow">ABOUT THIS VERSION</span><h3>Version 2.0 starter</h3><p class="muted">Your tasks, habits, goals and skills are saved locally. There are no online accounts, cloud sync or live AI connection yet.</p><button class="danger-btn" id="resetBtn">Reset all data</button></div>
+        </div>
+      </section>
+      <footer>LEVEL UP 2.0 <span>Build steadily. Keep learning.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="itemDialog"><form method="dialog" id="itemForm"><div class="dialog-head"><h3 id="dialogTitle">Add item</h3><button class="icon-btn" value="cancel" aria-label="Close">×</button></div><div id="dialogFields"></div><div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="dialogSave" value="default">Save</button></div></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
